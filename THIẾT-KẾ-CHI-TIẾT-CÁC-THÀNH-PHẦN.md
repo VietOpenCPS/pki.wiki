@@ -7,6 +7,18 @@
 * [iTextPDF](https://github.com/itext/itext7):  Là một thư viện Java hỗ trợ việc tạo và thao tác với các tài liệu PDF. iTextPDF được phát hành như là phần mềm mã mở sử dụng giấy phép [AGPL](https://raw.githubusercontent.com/itext/itextpdf/develop/gnu-agpl-v3.0.md) phiên bản 3.0.
 
 ## Client
-
+### Client Signer
+Client Signer sẽ thực hiện việc mở rộng đối tượng jQuery để thực hiện việc ký số.
+Thuộc tính:
+* hashData: Là đối tượng hash key dạng json được tính toán từ phía server gồm các thuộc tính thuật toán hashing (type), giá trị hash (value) hoặc giá trị hash dạng hex (hex).
+* hashUrl: Là một url trả về dữ liệu dạng json mô tả hash key. Sử dụng để lấy dữ liệu khi hashData là trống.
+* returnUrl: Là một url phía server để nhận chữ ký số.
+* Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
+Phương thức:
+* sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu.
+Sự kiện:
+* beforeSign: là sự kiện xảy ra trước khi thực hiện việc ký số.
+* afterSign: là sự kiện xảy ra sau khi ký số thành công.
+* onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
 ## Server
