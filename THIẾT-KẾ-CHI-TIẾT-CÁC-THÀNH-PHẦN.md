@@ -22,6 +22,7 @@ Phương thức:
 Sự kiện:
 * beforeSign: là sự kiện xảy ra trước khi thực hiện việc ký số.
 * afterSign: là sự kiện xảy ra sau khi ký số thành công.
+* onCancel: là sự kiện xảy ra khi người dùng hủy bỏ việc ký số.
 * onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
 ## Server
