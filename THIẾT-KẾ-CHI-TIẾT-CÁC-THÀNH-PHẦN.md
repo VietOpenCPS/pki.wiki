@@ -14,7 +14,7 @@ Thuộc tính:
 * hashData: Là đối tượng hash key dạng json được tính toán từ phía server gồm các thuộc tính thuật toán hashing (type), giá trị hash (value) hoặc giá trị hash dạng hex (hex).
 * hashUrl: Là một url trả về dữ liệu dạng json mô tả hash key. Sử dụng để lấy dữ liệu khi hashData là trống.
 * returnUrl: Là một url phía server để nhận chữ ký số.
-* Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
+* document: Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
 
 Phương thức:
 * sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu.
