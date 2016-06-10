@@ -25,4 +25,29 @@ Sự kiện:
 * onCancel: là sự kiện xảy ra khi người dùng hủy bỏ việc ký số.
 * onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
+Ví dụ:
+`$.sign({
+    hashData: {
+        type: 'sha512',
+        hex: '413140d54372f9baf481d4c54e2d5c7bcf28fd6087000280e07976121dd54af2'
+    },
+    returnUrl: 'demo.opencps.vn/signer',
+    document: {
+        fileName: 'fileName',
+        filePath: 'filePath'
+    },
+    beforeSign: function(signer) {
+        // do something
+    },
+    afterSign: function(signer) {
+        // do something
+    },
+    onCancel: function(signer) {
+        // do something
+    }
+    onError: function(signer) {
+        // do something
+    }
+});
+`
 ## Server
