@@ -25,3 +25,5 @@ Thành phần Server bao gồm:
 * Client sau khi nhận được chữ ký số từ  Browser Plugin sẽ gửi về phía server cho Server chữ ký số kèm chứng thư số của người dùng.
 * Server khi nhận được chữ ký số và chứng thư số của người dùng từ Client sẽ thực hiện việc đính kèm chữ ký số lên văn bản cần ký số và tạo ra văn bản đã được ký số điện tử.
 
+##Quy trình xác nhận ký số điện tử
+![opencps-pki-verification](https://raw.githubusercontent.com/VietOpenCPS/pki/master/docs/opencps-pki-verification.jpg)
