@@ -25,7 +25,7 @@ Sự kiện:
 * onCancel: là sự kiện xảy ra khi người dùng hủy bỏ việc ký số.
 * onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
-Ví dụ:
+Ví dụ truyền hashData trực tiếp:
 ```javascript
 $.sign({
     hashData: {
@@ -51,4 +51,49 @@ $.sign({
     }
 });
 ```
+Ví dụ truyền hashData từ hashUrl:
+```javascript
+$.sign({
+    hashUrl: : 'demo.opencps.vn/hash?document=1',
+    returnUrl: 'demo.opencps.vn/signer',
+    beforeSign: function(signer) {
+        // do something
+    },
+    afterSign: function(signer) {
+        // do something
+    },
+    onCancel: function(signer) {
+        // do something
+    }
+    onError: function(signer) {
+        // do something
+    }
+});
+```
+Ví dụ truyền xử lý chữ ký sau khi được ký thành công:
+```javascript
+$.sign({
+    hashUrl: : 'demo.opencps.vn/hash?document=1',
+    beforeSign: function(signer) {
+        // do something
+    },
+    afterSign: function(signer) {
+        $.post({
+            url : signatureURL,
+            data {
+                signature: signer.signature.value,
+                documentName: signer.document.fileName,
+                documentPath: signer.document.filePath,
+            }
+        });
+    },
+    onCancel: function(signer) {
+        // do something
+    }
+    onError: function(signer) {
+        // do something
+    }
+});
+```
+
 ## Server
