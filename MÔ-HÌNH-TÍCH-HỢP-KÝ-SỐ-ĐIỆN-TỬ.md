@@ -1,6 +1,7 @@
 # MÔ HÌNH TÍCH HỢP KÝ SỐ ĐIỆN TỬ
 ## Mô hình kiến trúc
 ![opencps-pki-structure](https://raw.githubusercontent.com/VietOpenCPS/pki/master/docs/opencps-pki-structure.jpg)
+
 Mô hình gồm 2 thành phần chính: Client và Server.
 Thành phần Client bao gồm:
 * USB Token: Là thiết bị điện tử có chứa chứng thư số và cặp khóa tương ứng của người dùng do CA cung cấp cho người dùng.
