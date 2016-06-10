@@ -26,7 +26,8 @@ Sự kiện:
 * onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
 Ví dụ:
-`$.sign({
+```javascript
+$.sign({
     hashData: {
         type: 'sha512',
         hex: '413140d54372f9baf481d4c54e2d5c7bcf28fd6087000280e07976121dd54af2'
@@ -49,5 +50,5 @@ Ví dụ:
         // do something
     }
 });
-`
+```
 ## Server
