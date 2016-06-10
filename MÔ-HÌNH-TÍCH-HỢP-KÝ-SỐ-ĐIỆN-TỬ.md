@@ -20,8 +20,8 @@ Thành phần Server bao gồm:
 ## Quy trình ký số điện tử
 ![opencps-pki-signing](https://raw.githubusercontent.com/VietOpenCPS/pki/master/docs/opencps-pki-signing.jpg)
 * Client yêu cầu phía Server một đối tượng có chứa chuỗi hash key của văn bản cần ký số và kèm theo thuật toán hashing
-* Server sinh ra hash key kèm theo thuật toán hashing từ một tập tin tài liệu cần được ký số và gửi về client.
+* Server sinh ra hash key kèm theo thuật toán hashing từ một tập tin tài liệu cần được ký số và gửi về Client.
 * Client sau khi nhận được hash key từ phía server sẽ triệu gọi Browser Plugin để thực hiện việc ký số đối với hash key bằng USB Token (USB Token sẽ thực hiện việc ký số).
 * Client sau khi nhận được chữ ký số từ  Browser Plugin sẽ gửi về phía server cho Server chữ ký số kèm chứng thư số của người dùng.
-* Server Signer khi nhận được chữ ký số và chứng thư số của người dùng từ client sẽ thực hiện việc đính kèm chữ ký số lên văn bản cần ký số và tạo ra văn bản đã được ký số điện tử.
+* Server khi nhận được chữ ký số và chứng thư số của người dùng từ Client sẽ thực hiện việc đính kèm chữ ký số lên văn bản cần ký số và tạo ra văn bản đã được ký số điện tử.
 
