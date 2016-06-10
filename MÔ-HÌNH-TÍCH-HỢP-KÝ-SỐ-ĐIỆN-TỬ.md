@@ -27,3 +27,7 @@ Thành phần Server bao gồm:
 
 ##Quy trình xác nhận ký số điện tử
 ![opencps-pki-verification](https://raw.githubusercontent.com/VietOpenCPS/pki/master/docs/opencps-pki-verification.jpg)
+* Văn bản sau khi được ký sẽ được tách thành 3 thành phần: Dữ liệu văn bản; Chữ ký số; Chứng thư của người dùng.
+* Sau khi có được chứng thư của người dùng. Hệ thống sẽ tiến hành xác nhận tính hợp lệ của chứng thư dựa vào  Key Store và Revocation List và trả về trạng thái hợp lệ của chứng thư.
+* Nếu chứng thư của người dùng hợp lệ. Hệ thống sẽ tiến hành giải mã chữ ký số bằng Khóa công khai lấy được từ chứng thư người dùng và tạo ra một hash key từ chữ ký số.
+* Từ dữ liệu văn bạn hệ thống sẽ sinh ra một hash key cho dữ liệu văn bản đó và tiến hành so sánh với hash key được giải mã tử chữ ký số và trả về trạng thái hợp lệ của chữ ký số.
