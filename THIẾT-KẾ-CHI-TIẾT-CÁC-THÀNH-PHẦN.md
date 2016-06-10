@@ -5,7 +5,7 @@
 * [Chrome token signing](https://github.com/open-eid/chrome-token-signing): Đây là thành phần mở rộng của trình duyệt Chrome cho phép ký các văn bản trực tiếp trên trang web với các thẻ thông minh hoặc các thẻ phần cứng khác. Chrome token signing được phát hành như là phần mềm mã mở sử dụng giấy phép [LGPL](https://raw.githubusercontent.com/open-eid/chrome-token-signing/master/LICENSE.LGPL) phiên bản 2.1.
 * [hwcrypto.js](https://github.com/open-eid/hwcrypto.js): Đây là một thư viện lập trình Javascript cho phép ký số trên trình duyệt với các thẻ phần cứng. hwcrypto.js giao tiếp với các thẻ phần cứng thông qua plugin của Firefox và Internet Explorer hoặc phần mở rộng của Chrome tại hai dự án Browser token signing và Chrome token signing. hwcrypto.js được phát hành như là phần mềm mã mở sử dụng giấy phép [MIT](https://raw.githubusercontent.com/open-eid/hwcrypto.js/master/LICENSE).
 * [iTextPDF](https://github.com/itext/itext7):  Là một thư viện Java hỗ trợ việc tạo và thao tác với các tài liệu PDF. iTextPDF được phát hành như là phần mềm mã mở sử dụng giấy phép [AGPL](https://raw.githubusercontent.com/itext/itextpdf/develop/gnu-agpl-v3.0.md) phiên bản 3.0.
-* [Bouncy Castle Crypto](https://github.com/bcgit/bc-java): Là mọt thư viện  Java mà thực hiện các thuật toán mã hóa, nó được phát triển bởi Legion of the Bouncy Castle, có thể được tìm thấy tại http://www.bouncycastle.org. Bouncy Castle Crypto được phát hành như là phần mềm mã mở sử dụng giấy phép [MIT](https://www.bouncycastle.org/license.html).
+* [Bouncy Castle Crypto](https://github.com/bcgit/bc-java): Là một thư viện  Java mà thực hiện các thuật toán mã hóa, nó được phát triển bởi Legion of the Bouncy Castle, có thể được tìm thấy tại http://www.bouncycastle.org. Bouncy Castle Crypto được phát hành như là phần mềm mã mở sử dụng giấy phép [MIT](https://www.bouncycastle.org/license.html).
 
 ## Client
 ### Client Signer
@@ -83,6 +83,7 @@ $.sign({
             url : signatureURL,
             data {
                 signature: signer.signature.value,
+                certificate: signer.signature.certificate,
                 documentName: signer.document.fileName,
                 documentPath: signer.document.filePath,
             }
