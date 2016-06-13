@@ -100,3 +100,6 @@ $.sign({
 ```
 
 ## Server
+Được chia thành 2 thành phần chính:
+* Ký số cho tài liệu pdf
+* Ký số cho tài liệu XML phục vụ ký số trên  cho web forms.
