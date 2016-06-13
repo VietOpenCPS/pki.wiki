@@ -16,9 +16,10 @@ Thuộc tính:
 * hashUrl: Là một url trả về dữ liệu dạng json mô tả hash key. Sử dụng để lấy dữ liệu khi hashData là trống.
 * returnUrl: Là một url phía server để nhận chữ ký số.
 * document: Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
+* certificate: Là certificate của người dùng được lưu tại server.
 
 Phương thức:
-* sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu.
+* sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu. Nếu thuộc tính certificate được thiết lập, phương thức này sẽ tiến hành so sánh  certificate từ usb token với certificate được truyền từ phía server, nếu 2  certificate trùng nhau thì hash value sẽ được ký.
 * getCertificate(): phương thức này chỉ trả về certificate của người dùng từ token.
 
 Sự kiện:
