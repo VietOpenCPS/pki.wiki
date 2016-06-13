@@ -19,6 +19,7 @@ Thuộc tính:
 
 Phương thức:
 * sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu.
+* getCertificate(): phương thức này chỉ trả về certificate của người dùng từ token.
 
 Sự kiện:
 * beforeSign: là sự kiện xảy ra trước khi thực hiện việc ký số.
