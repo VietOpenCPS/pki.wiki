@@ -104,3 +104,9 @@ $.sign({
 Được chia thành 2 thành phần chính:
 * Ký số cho tài liệu pdf
 * Ký số cho tài liệu XML phục vụ ký số trên  cho web forms.
+
+1. Các phương thức
+* parseCertificate(byte[] certificate): phương thức này sẽ thực hiện việc phân tích một  certificate thành các thông tin có có cấu trúc để sử dụng.
+* validateCertificate(Certificate certificate): phương thức này sẽ thực hiện việc xác nhận tính hợp lệ của một  certificate bằng cách xác định thời gian hết hạn, kiểm tra certificate được ký bởi một CA tin tưởng và kiểm tra trạng thái bị thu hồi tại revocation list của CA.
+* computeHash: Sử dụng các thuật toán digest để hashing ra một hash key từ tài liệu cần được ký số.
+* sign: thực hiện việc ký số điện tử vào tài liệu từ hash key đã được ký số
