@@ -111,3 +111,25 @@ $.sign({
 * validateCertificate(Certificate certificate): phương thức này sẽ thực hiện việc xác nhận tính hợp lệ của một  certificate bằng cách xác định thời gian hết hạn, kiểm tra certificate được ký bởi một CA tin tưởng và kiểm tra trạng thái bị thu hồi tại revocation list của CA.
 * computeHash: Sử dụng các thuật toán digest để hashing ra một hash key từ tài liệu cần được ký số.
 * sign: thực hiện việc ký số điện tử vào tài liệu từ hash key đã được ký số
+
+### Ký số tài liệu pdf
+Ví dụ sinh hash key cho tài liệu pdf với một tập tin hình ảnh chữ ký và chứng thư số của của người dùng:
+
+```java
+  CertificateFactory cf = CertificateFactory.getInstance("X.509");
+  Certificate cert = cf.generateCertificate(new FileInputStream(new File(certPath)));
+  PdfSigner signer = new PdfSigner(cert, pdfPath);
+  signer.setSignatureGraphic(imagePath);
+  byte[] hash = signer.computeHash();
+  String algorithm =  signer.getHashAlgorithm();
+  String tempPath = signer.getTempFile();
+```
+
+Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ client:
+```java
+  CertificateFactory cf = CertificateFactory.getInstance("X.509");
+  Certificate cert = cf.generateCertificate(new FileInputStream(new File(certPath)));
+  PdfSigner signer = new PdfSigner(cert, tempPath);
+  signer.sign(byte[] signature);
+  String signedPath = signer.getSignedFile();
+```
