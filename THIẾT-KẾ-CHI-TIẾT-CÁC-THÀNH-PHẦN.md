@@ -133,3 +133,5 @@ Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ cl
   signer.sign(byte[] signature);
   String signedPath = signer.getSignedFile();
 ```
+
+### Ký số tài liệu XML
