@@ -92,11 +92,12 @@ Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ cl
   PdfSigner signer = new PdfSigner(pdfPath, cert);
   signer.sign(signature);
 ```
-Ví dụ xác nhật chữ ký hợp lệ trên tài liệu pdf:
+Ví dụ xác nhận chữ ký hợp lệ trên tài liệu pdf:
 ```java
 rootCaPath = "./src/test/java/resources/rootca.pem"
 String keyStorePath = "./src/test/java/resources/opencsp.jks"
 String keyStorePass = "opencps"
+String signedFilePath = "./src/test/java/resources/opencsp.signed.pdf"
 PdfVerifier verifier = new PdfVerifier();
 File file = new File(keyStorePath);
 if (!file.exists()) {
