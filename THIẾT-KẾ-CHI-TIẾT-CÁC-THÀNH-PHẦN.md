@@ -12,10 +12,9 @@
 Client Signer sẽ thực hiện việc mở rộng đối tượng jQuery để thực hiện việc ký số.
 
 Thuộc tính:
-* hashData: Là đối tượng hash key dạng json được tính toán từ phía server gồm các thuộc tính thuật toán hashing (type), giá trị hash (value) hoặc giá trị hash dạng hex (hex).
-* hashUrl: Là một url trả về dữ liệu dạng json mô tả hash key. Sử dụng để lấy dữ liệu khi hashData là trống.
-* returnUrl: Là một url phía server để nhận chữ ký số.
+* hash: Là đối tượng hash key dạng json được tính toán từ phía server gồm các thuộc tính thuật toán hashing (type), giá trị hash (value) hoặc giá trị hash dạng hex (hex).
 * document: Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
+* signature: Là là chữ ký của tài liệu để trả về phái server, bao gồm: chứng thư (certificate) của token và giá trị (value) chữ ký.
 * certificate: Là certificate của người dùng được lưu tại server.
 
 Phương thức:
@@ -25,62 +24,23 @@ Phương thức:
 Sự kiện:
 * beforeSign: là sự kiện xảy ra trước khi thực hiện việc ký số.
 * afterSign: là sự kiện xảy ra sau khi ký số thành công.
-* onCancel: là sự kiện xảy ra khi người dùng hủy bỏ việc ký số.
 * onError: là sự kiện xảy ra khi có lỗi xuất hiện.
 
-Ví dụ truyền hashData trực tiếp:
+Ví dụ truyền xử lý chữ ký sau khi được ký thành công:
 ```javascript
 $.sign({
     hashData: {
         type: 'sha512',
         hex: '413140d54372f9baf481d4c54e2d5c7bcf28fd6087000280e07976121dd54af2'
     },
-    returnUrl: 'demo.opencps.vn/signer',
     document: {
         fileName: 'fileName',
         filePath: 'filePath'
     },
-    beforeSign: function(signer) {
+    beforeSign: function(signer, hash) {
         // do something
     },
-    afterSign: function(signer) {
-        // do something
-    },
-    onCancel: function(signer) {
-        // do something
-    }
-    onError: function(signer) {
-        // do something
-    }
-});
-```
-Ví dụ truyền hashData từ hashUrl:
-```javascript
-$.sign({
-    hashUrl: : 'demo.opencps.vn/hash?document=1',
-    returnUrl: 'demo.opencps.vn/signer',
-    beforeSign: function(signer) {
-        // do something
-    },
-    afterSign: function(signer) {
-        // do something
-    },
-    onCancel: function(signer) {
-        // do something
-    }
-    onError: function(signer) {
-        // do something
-    }
-});
-```
-Ví dụ truyền xử lý chữ ký sau khi được ký thành công:
-```javascript
-$.sign({
-    hashUrl: : 'demo.opencps.vn/hash?document=1',
-    beforeSign: function(signer) {
-        // do something
-    },
-    afterSign: function(signer) {
+    afterSign: function(signer, signature) {
         $.post({
             url : signatureURL,
             data {
@@ -91,10 +51,7 @@ $.sign({
             }
         });
     },
-    onCancel: function(signer) {
-        // do something
-    }
-    onError: function(signer) {
+    onError: function(signer, error) {
         // do something
     }
 });
