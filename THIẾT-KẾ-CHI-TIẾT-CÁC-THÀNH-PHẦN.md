@@ -73,6 +73,8 @@ $.sign({
 Ví dụ sinh hash key cho tài liệu pdf với một tập tin hình ảnh chữ ký và chứng thư số của của người dùng:
 
 ```java
+  String pdfPath = "./src/test/java/resources/opencps.pdf";
+  String signImagePath = "./src/test/java/resources/signature.png";
   CertificateFactory cf = CertificateFactory.getInstance("X.509");
   X509Certificate cert = (X509Certificate) cf.generateCertificate(new FileInputStream(new File(certPath)));
   PdfSigner signer = new PdfSigner(pdfPath, cert);
@@ -82,13 +84,19 @@ Ví dụ sinh hash key cho tài liệu pdf với một tập tin hình ảnh ch�
 
 Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ client:
 ```java
+  String pdfPath = "./src/test/java/resources/opencps.pdf";
+  String certPath = "./src/test/java/resources/cert.pem";
+  byte[] signature = new byte[0],
   CertificateFactory cf = CertificateFactory.getInstance("X.509");
   X509Certificate cert = (X509Certificate) cf.generateCertificate(new FileInputStream(new File(certPath)));
   PdfSigner signer = new PdfSigner(pdfPath, cert);
-  signer.sign(byte[] signature);
+  signer.sign(signature);
 ```
 Ví dụ xác nhật chữ ký hợp lệ trên tài liệu pdf:
 ```java
+rootCaPath = "./src/test/java/resources/rootca.pem"
+String keyStorePath = "./src/test/java/resources/opencsp.jks"
+String keyStorePass = "opencps"
 PdfVerifier verifier = new PdfVerifier();
 File file = new File(keyStorePath);
 if (!file.exists()) {
