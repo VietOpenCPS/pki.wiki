@@ -92,7 +92,7 @@ Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ cl
   PdfSigner signer = new PdfSigner(pdfPath, cert);
   Boolean signed = signer.sign(signature);
 ```
-Ví dụ xác nhận chữ ký hợp lệ trên tài liệu pdf:
+Ví dụ xác nhận chữ ký hợp lệ và lấy thông tin chứng thư trên tài liệu pdf:
 ```java
 rootCaPath = "./src/test/java/resources/rootca.pem"
 String keyStorePath = "./src/test/java/resources/opencsp.jks"
@@ -116,5 +116,6 @@ else {
 }
 
 Boolean isValid = verifier.verifySignature(signedFilePath)
+List<CertificateInfo> infors = verifier.getSignatureInfo(signedFilePath);
 ```
 ### Ký số tài liệu XML
