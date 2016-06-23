@@ -29,7 +29,7 @@ Sự kiện:
 Ví dụ truyền xử lý chữ ký sau khi được ký thành công:
 ```javascript
 $.sign({
-    hashData: {
+    hash: {
         type: 'sha512',
         hex: '413140d54372f9baf481d4c54e2d5c7bcf28fd6087000280e07976121dd54af2'
     },
