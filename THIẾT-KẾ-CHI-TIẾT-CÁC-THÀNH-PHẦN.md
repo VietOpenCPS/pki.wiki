@@ -90,7 +90,7 @@ Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ cl
   CertificateFactory cf = CertificateFactory.getInstance("X.509");
   X509Certificate cert = (X509Certificate) cf.generateCertificate(new FileInputStream(new File(certPath)));
   PdfSigner signer = new PdfSigner(pdfPath, cert);
-  signer.sign(signature);
+  Boolean signed = signer.sign(signature);
 ```
 Ví dụ xác nhận chữ ký hợp lệ trên tài liệu pdf:
 ```java
@@ -115,6 +115,6 @@ else {
     verifier.loadKeyStore(keyStorePath, keyStorePass);
 }
 
-verifier.verifySignature(signedFilePath)
+Boolean isValid = verifier.verifySignature(signedFilePath)
 ```
 ### Ký số tài liệu XML
