@@ -74,21 +74,38 @@ Ví dụ sinh hash key cho tài liệu pdf với một tập tin hình ảnh ch�
 
 ```java
   CertificateFactory cf = CertificateFactory.getInstance("X.509");
-  Certificate cert = cf.generateCertificate(new FileInputStream(new File(certPath)));
-  PdfSigner signer = new PdfSigner(cert, pdfPath);
-  signer.setSignatureGraphic(imagePath);
+  X509Certificate cert = (X509Certificate) cf.generateCertificate(new FileInputStream(new File(certPath)));
+  PdfSigner signer = new PdfSigner(pdfPath, cert);
+  signer.setSignatureGraphic(signImagePath);
   byte[] hash = signer.computeHash();
-  String algorithm =  signer.getHashAlgorithm();
-  String tempPath = signer.getTempFile();
 ```
 
 Ví dụ hoàn thành ký tài liệu pdf từ chữ ký số trả về từ client:
 ```java
   CertificateFactory cf = CertificateFactory.getInstance("X.509");
-  Certificate cert = cf.generateCertificate(new FileInputStream(new File(certPath)));
-  PdfSigner signer = new PdfSigner(cert, tempPath);
+  X509Certificate cert = (X509Certificate) cf.generateCertificate(new FileInputStream(new File(certPath)));
+  PdfSigner signer = new PdfSigner(pdfPath, cert);
   signer.sign(byte[] signature);
-  String signedPath = signer.getSignedFile();
 ```
+Ví dụ xác nhật chữ ký hợp lệ trên tài liệu pdf:
+```java
+PdfVerifier verifier = new PdfVerifier();
+File file = new File(keyStorePath);
+if (!file.exists()) {
+    KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
+    ks.load(null, null);
+    Certificate cert = cf.generateCertificate(new FileInputStream(rootCaPath));
+    ks.setCertificateEntry("rootCa", cert);
 
+    OutputStream os = new FileOutputStream(keyStorePath);
+    ks.store(os, keyStorePass.toCharArray());
+    os.close();
+    verifier.setKeyStore(ks);
+}
+else {
+    verifier.loadKeyStore(keyStorePath, keyStorePass);
+}
+
+verifier.verifySignature(signedFilePath)
+```
 ### Ký số tài liệu XML
