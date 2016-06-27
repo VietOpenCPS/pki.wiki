@@ -16,6 +16,7 @@ Thuộc tính:
 * document: Là đối tượng dạng json chứa thông tin văn bản sẽ được ký.
 * signature: Là là chữ ký của tài liệu để trả về phái server, bao gồm: chứng thư (certificate) của token và giá trị (value) chữ ký.
 * certificate: Là certificate của người dùng được lưu tại server.
+* backend: Xác định loại plugin cho ký số. Mặc định là hwcrypto. Nếu sử dụng plugin của Ban cơ yếu thì đặt backend = 'bcy'
 
 Phương thức:
 * sign: là phương thức thực hiện việc ký số. Phương thức này nhận các tham số đầu vào được mô tả ở phần thuộc tính ở trên. Nếu returnUrl được thiết lập, phương thức sẽ gửi một đối tượng dữ liệu dạng json tới  returnUrl. Dữ liệu gồm 2 thành phần document và signature, signature gồm 2 thành phần: certificate và value. Phương thức này sử dụng ajax của jQuery để nhận và truyền dữ liệu. Nếu thuộc tính certificate được thiết lập, phương thức này sẽ tiến hành so sánh  certificate từ usb token với certificate được truyền từ phía server, nếu 2  certificate trùng nhau thì hash value sẽ được ký.
@@ -37,6 +38,7 @@ $.sign({
         fileName: 'fileName',
         filePath: 'filePath'
     },
+    'backend': 'hwcrypto',
     beforeSign: function(signer, hash) {
         // do something
     },
