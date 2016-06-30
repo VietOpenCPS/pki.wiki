@@ -43,13 +43,14 @@ $.sign({
         // do something
     },
     afterSign: function(signer, signature) {
-        $.post({
+        $.ajax({
+            type: "POST",
             url : signatureURL,
             data {
-                signature: signer.signature.value,
-                certificate: signer.signature.certificate,
-                documentName: signer.document.fileName,
-                documentPath: signer.document.filePath,
+                signature: signature.value,
+                certificate: signature.certificate,
+                documentName: signer.options.document.fileName,
+                documentPath: signer.options.document.filePath,
             }
         });
     },
