@@ -44,7 +44,7 @@ $.sign({
     },
     afterSign: function(signer, signature) {
         $.ajax({
-            type: "POST",
+            type: 'POST',
             url : signatureURL,
             data {
                 signature: signature.value,
