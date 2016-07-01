@@ -100,6 +100,7 @@ String signedFilePath = "./src/test/java/resources/opencsp.signed.pdf"
 PdfVerifier verifier = new PdfVerifier();
 File file = new File(keyStorePath);
 if (!file.exists()) {
+    CertificateFactory cf = CertificateFactory.getInstance("X.509");
     KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
     ks.load(null, null);
     Certificate cert = cf.generateCertificate(new FileInputStream(rootCaPath));
