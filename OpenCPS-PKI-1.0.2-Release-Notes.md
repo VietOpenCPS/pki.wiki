@@ -7,6 +7,7 @@
 #Thay đổi
 * Bổ xung ký tài liệu pdf từ pkcs7 được trả về từ client
 * Bổ xung lấy thông tin chi tiết chữ ký từ trình xác nhận chữ ký
+* Verify chữ ký trước khi ký vào tài liệu
 
 # Download
 * https://github.com/VietOpenCPS/pki/releases/tag/1.0.0
